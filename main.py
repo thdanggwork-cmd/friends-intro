@@ -1,7 +1,10 @@
 import time
 import random
 import sys
+# Track completed sections without counting repeated visits.
 completed_sections = set()
+
+# Track unique hobbies explored by the user.
 completed_hobbies = set()
 # ============ INVALID MESSAGES ============
 invalid_messages = [
@@ -63,7 +66,7 @@ def goodbye():
         print(f"\r\033[KGoing back to your computer{point}", end="")
         time.sleep(0.3)
     sys.exit()
-# ============ COMPATIBILITY QUIZ ============
+# ============ FRIEND MANUAL ============
 COMP_QUESTIONS = [
     {
         "num": 1,
@@ -190,7 +193,7 @@ def compatibility_question(num, text, jake_comp, explanation, valid_answers, all
     long_pause()
     return point
 
-def test():
+def friend_manual():
     print("[✓] Friend Manual selected!")
     print("Loading compatibility test...\n")
     medium_pause()
@@ -261,7 +264,7 @@ Check out the other menus if you haven't! Or do the quiz again :3""")
     back_menu()
     completed_sections.add("Friend Manual")
 # ============ BEHAVIORS ============
-def question(num, text, jake_answer, reaction_a, reaction_b, reaction_c):
+def behavior_question(num, text, jake_answer, reaction_a, reaction_b, reaction_c):
     while True:
         answer = input(f"{num}. {text} ").lower().strip()
         if answer in ["a", "b", "c"]:
@@ -295,7 +298,7 @@ It'll be useful to get to know some of my basic human functions :D""")
     medium_pause()
     stop()
     
-    question(
+    behavior_question(
     1,
     """When learning something new, you usually:
 
@@ -311,7 +314,7 @@ C. Alternate between theory and practice.
     long_pause()
     stop()
     
-    question(
+    behavior_question(
     2,
     """In a new group of people, you usually:
 
@@ -327,7 +330,7 @@ C. Depends on the group and the vibe.
     long_pause()
     stop()
     
-    question(
+    behavior_question(
     3,
     """Which type of behavior bothers you most?
 
@@ -343,7 +346,7 @@ C. Dishonesty and talking behind people's backs.
     long_pause()
     stop()
     
-    question(
+    behavior_question(
     4,
     """What usually motivates you to do something?
 
@@ -360,7 +363,7 @@ C. Responsibility to other people.
     long_pause()
     stop()
     
-    question(
+    behavior_question(
     5,
     """When facing a difficult problem, you usually:
 
@@ -438,7 +441,7 @@ currently in a long-distance relationship.""")
             print("See you again! Check out other menus as well!")
             print("Returning to main menu...")
             if len(completed_hobbies) == 3:
-                completed_sections.add("Hobbies")
+                completed_sections.add("Hobbies") # Hobbies is only considered complete after all three hobbies have been explored.
             short_pause()
             break
         else:
@@ -499,7 +502,7 @@ Option: """).strip()
         elif choice == "3":
             behaviors()
         elif choice == "4":
-            test()
+            friend_manual()
         elif choice == "5":
             goodbye()
         else:
@@ -511,7 +514,7 @@ def introduction():
 ================================
 Welcome to Friend Introduction!
 
-Version 1.5 - Farewell
+Version 1.6 - Final Comments
 ================================""")
     
     user_name = input("Please enter your name here:\n").strip()
